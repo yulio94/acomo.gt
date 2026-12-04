@@ -42,10 +42,11 @@ MapLibre GL con mapa base de OpenStreetMap servido por
 
 ## Correr en local
 
-Requisitos: Elixir 1.19+, Erlang/OTP 28, Node (solo para instalar MapLibre),
-Postgres 16 con PostGIS (`postgresql-16-postgis-3` en Ubuntu).
+Requisitos: Elixir 1.19+, Erlang/OTP 28, Node (solo para instalar MapLibre) y
+Docker para la base (Postgres 16 con PostGIS).
 
 ```sh
+docker compose up -d   # Postgres + PostGIS en localhost:5432
 mix setup        # deps, base de datos, datos de ejemplo y assets
 mix phx.server   # http://localhost:4000
 ```
