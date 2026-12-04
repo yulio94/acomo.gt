@@ -2,6 +2,7 @@
    https://tailwindcss.com/docs/configuration */
 
 @import "tailwindcss" source(none);
+@import "../node_modules/maplibre-gl/dist/maplibre-gl.css";
 @import "phoenix-colocated/acomo/colocated.css";
 @source "../css";
 @source "../js";
@@ -21,41 +22,6 @@
 /* daisyUI theme plugin.
   We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
   on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
-@plugin "daisyui/packages/bundle/daisyui-theme" {
-  name: "dark";
-  default: false;
-  prefersdark: true;
-  color-scheme: "dark";
-  --color-base-100: oklch(30.33% 0.016 252.42);
-  --color-base-200: oklch(25.26% 0.014 253.1);
-  --color-base-300: oklch(20.15% 0.012 254.09);
-  --color-base-content: oklch(97.807% 0.029 256.847);
-  --color-primary: oklch(58% 0.233 277.117);
-  --color-primary-content: oklch(96% 0.018 272.314);
-  --color-secondary: oklch(58% 0.233 277.117);
-  --color-secondary-content: oklch(96% 0.018 272.314);
-  --color-accent: oklch(60% 0.25 292.717);
-  --color-accent-content: oklch(96% 0.016 293.756);
-  --color-neutral: oklch(37% 0.044 257.287);
-  --color-neutral-content: oklch(98% 0.003 247.858);
-  --color-info: oklch(58% 0.158 241.966);
-  --color-info-content: oklch(97% 0.013 236.62);
-  --color-success: oklch(60% 0.118 184.704);
-  --color-success-content: oklch(98% 0.014 180.72);
-  --color-warning: oklch(66% 0.179 58.318);
-  --color-warning-content: oklch(98% 0.022 95.277);
-  --color-error: oklch(58% 0.253 17.585);
-  --color-error-content: oklch(96% 0.015 12.422);
-  --radius-selector: 0.25rem;
-  --radius-field: 0.25rem;
-  --radius-box: 0.5rem;
-  --size-selector: 0.21875rem;
-  --size-field: 0.21875rem;
-  --border: 1.5px;
-  --depth: 1;
-  --noise: 0;
-}
-
 @plugin "daisyui/packages/bundle/daisyui-theme" {
   name: "light";
   default: true;
@@ -96,10 +62,52 @@
 @custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
 @custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
 
-/* Use the data attribute for dark mode  */
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 /* Make LiveView wrapper divs transparent for layout */
 [data-phx-session], [data-phx-teleported-src] { display: contents }
 
 /* This file is for your main application CSS */
+
+/* ¿A cómo? · colores y tipografía del diseño aprobado */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Inter", ui-sans-serif, sans-serif;
+  --color-ink: #13212E;
+  --color-ink-2: #3B4954;
+  --color-muted: #55636F;
+  --color-faint: #9AA7B1;
+  --color-line: #E3E8EC;
+  --color-line-2: #D5DCE2;
+  --color-soft: #F2F5F7;
+  --color-page: #F6F8FA;
+  --color-brand: #D9480F;
+  --color-brand-dark: #B23A0A;
+  --color-cheap: #0F7A4A;
+  --color-cheap-soft: #E3F4EA;
+  --color-link: #0B5CAD;
+  --color-night: #13212E;
+  --color-night-line: #2C3D4C;
+  --color-night-muted: #B7C3CD;
+  --color-sun: #F4A261;
+}
+
+body { background: #fff; color: var(--color-ink); }
+
+/* Etiquetas de precio sobre el mapa (MapLibre) */
+.price-pin {
+  padding: 4px 9px;
+  border-radius: 10px;
+  background: #fff;
+  border: 2px solid var(--color-line-2);
+  font: 700 14px var(--font-display);
+  color: var(--color-ink);
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(19, 33, 46, 0.15);
+}
+.price-pin:focus-visible { outline: 3px solid var(--color-link); outline-offset: 2px; }
+.price-pin--cheap { background: var(--color-cheap); border-color: var(--color-cheap); color: #fff; }
+.price-pin--up { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.price-pin--none { border-style: dashed; border-color: var(--color-faint); color: var(--color-muted); font-size: 13px; font-weight: 600; }
+.maplibregl-popup-content { font-family: var(--font-sans); border-radius: 14px; padding: 12px 14px; color: var(--color-ink); }
+.maplibregl-ctrl-group button { width: 40px; height: 40px; }

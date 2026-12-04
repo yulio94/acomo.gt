@@ -51,6 +51,8 @@ defmodule AcomoWeb do
       use Phoenix.LiveView
 
       unquote(html_helpers())
+      import AcomoWeb.PriceComponents
+      import AcomoWeb.Format
     end
   end
 
@@ -59,6 +61,8 @@ defmodule AcomoWeb do
       use Phoenix.LiveComponent
 
       unquote(html_helpers())
+      import AcomoWeb.PriceComponents
+      import AcomoWeb.Format
     end
   end
 

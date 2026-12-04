@@ -35,3 +35,7 @@ acomo-*.tar
 npm-debug.log
 /assets/node_modules/
 
+
+# Fotos de evidencia subidas en desarrollo
+/priv/uploads/
+/tmp/

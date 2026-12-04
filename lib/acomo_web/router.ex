@@ -14,10 +14,30 @@ defmodule AcomoWeb.Router do
     plug :accepts, ["json"]
   end
 
+  pipeline :admin do
+    plug AcomoWeb.AdminAuth
+  end
+
   scope "/", AcomoWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live_session :public do
+      live "/", HomeLive
+      live "/reportar", ReportLive
+      live "/barato", CheapestLive
+      live "/semanal", WeeklyLive
+    end
+  end
+
+  scope "/admin", AcomoWeb do
+    pipe_through [:browser, :admin]
+
+    get "/fotos/:name", PhotoController, :show
+
+    live_session :admin do
+      live "/", Admin.ReportsLive
+      live "/gasolineras", Admin.StationsLive
+    end
   end
 
   # Other scopes may use custom stacks.
