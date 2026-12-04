@@ -72,3 +72,6 @@ config :phoenix_live_view,
   debug_attributes: true,
   # Enable helpful, but potentially expensive runtime checks
   enable_expensive_runtime_checks: true
+
+# Moderación en desarrollo: usuario admin, contraseña admin.
+config :acomo, :admin, username: "admin", password: "admin"

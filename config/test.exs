@@ -33,3 +33,6 @@ config :phoenix_live_view,
 # Sort query params output of verified routes for robust url comparisons
 config :phoenix,
   sort_verified_routes_query_params: true
+
+config :acomo, :admin, username: "admin", password: "secreto"
+config :acomo, :uploads_dir, Path.expand("../tmp/test_uploads", __DIR__)

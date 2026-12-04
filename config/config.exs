@@ -11,6 +11,13 @@ config :acomo,
   ecto_repos: [Acomo.Repo],
   generators: [timestamp_type: :utc_datetime]
 
+# ¿A cómo?: mapa base (OpenFreeMap, sin llave), fotos y moderación.
+config :acomo,
+  map_style: "https://tiles.openfreemap.org/styles/positron",
+  uploads_dir: Path.expand("../priv/uploads", __DIR__),
+  client_ip_headers: [],
+  admin: [username: "admin", password: nil]
+
 # Configure the endpoint
 config :acomo, AcomoWeb.Endpoint,
   url: [host: "localhost"],

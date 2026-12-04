@@ -71,6 +71,18 @@ if config_env() == :prod do
 
   config :acomo, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
+  # ¿A cómo?
+  config :acomo,
+    uploads_dir: System.get_env("UPLOADS_DIR") || "/data/uploads",
+    # Detrás de un proxy, el header con la IP real (p. ej. "x-forwarded-for").
+    client_ip_headers: System.get_env("CLIENT_IP_HEADER", "") |> String.split(",", trim: true),
+    admin: [
+      username: System.get_env("ADMIN_USER") || "admin",
+      password: System.get_env("ADMIN_PASSWORD")
+    ]
+
+  if style = System.get_env("MAP_STYLE_URL"), do: config(:acomo, :map_style, style)
+
   config :acomo, AcomoWeb.Endpoint,
     url: [host: host, port: 443, scheme: "https"],
     http: [
